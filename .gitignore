@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+code/data/
+code/runs/
+code/results/
+code/seed*/
+code/[0-9]*/
+code/bench_cuda42.json
+*.pt
+*.pkl
