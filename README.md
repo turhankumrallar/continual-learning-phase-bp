@@ -1,6 +1,6 @@
 # Learning after the pixels move
 
-**Turhan Kumrallar** Â· Online permuted MNIST Â· PyTorch
+**Turhan Kumrallar** · Online permuted MNIST · PyTorch
 
 Can a network keep adapting if every incoming weight vector keeps its original Fourier magnitudes? I tested this constraint alongside continual backpropagation (CBP), gradient filtering and a PCA-based replacement rule.
 
@@ -10,7 +10,7 @@ Can a network keep adapting if every incoming weight vector keeps its original F
 
 Each task applies one permutation to every image, then presents 60,000 examples in shuffled order. The prediction uses the weights before that example's update. The network carries its weights into the next task. Accuracy is averaged across the whole task. It measures adaptation speed as well as eventual prediction quality.
 
-| Method, spectral stream, seed 42 | Tasks 1â€“10 (%) | Tasks 91â€“100 (%) |
+| Method, spectral stream, seed 42 | Tasks 1–10 (%) | Tasks 91–100 (%) |
 |---|---:|---:|
 | BP | 92.772 | 88.150 |
 | CBP | 92.886 | 92.874 |
@@ -23,7 +23,7 @@ Phase-BP projects each updated complex coefficient back to its initial radius. T
 
 ![Reference BP and CBP means with sample standard deviation](output/reference.svg)
 
-The separate reference series uses the published loader and a different initial example order. Across seeds 42â€“45 the mean late paired CBP advantage was 4.567 percentage points (sample SD 0.265). PCA-CBP trailed ordinary CBP by 0.525 points on the first ten tasks. The large BP experiment stopped at task 37. These experiments cannot establish equivalent performance at 800 tasks or across widths.
+The separate reference series uses the published loader and a different initial example order. Across seeds 42–45 the mean late paired CBP advantage was 4.567 percentage points (sample SD 0.265). PCA-CBP trailed ordinary CBP by 0.525 points on the first ten tasks. The large BP experiment stopped at task 37. These experiments cannot establish equivalent performance at 800 tasks or across widths.
 
 ### Rebuild the results without training
 
@@ -42,9 +42,9 @@ The script validates task coverage and matched PCA baselines, prints summary sta
 |---|---|
 | data/reference.txt | Seed, method and 100 counts of correct predictions. Divide counts by 600 to get percentages. |
 | data/42 and data/43 | Cumulative accuracy and elapsed time logged every 1,000 examples. Use rows with examples equal to 60,000 for task endpoints. |
-| data/pca.csv | Four seeds Ã— ten tasks with percentage values and decimal commas. |
+| data/pca.csv | Four seeds × ten tasks with percentage values and decimal commas. |
 | data/fig3b_est.csv | Approximate readings of the first 100 points of the published width-100 BP curve in Extended Data Fig. 3b. I located the median orange line height near each calibrated task position. These estimates are for numeric comparison only. Neither plot uses this series. |
-| data/times.csv | Final elapsed seconds transcribed from the reference logs. Seeds 42â€“44 used CPU and seed 45 used CUDA. |
+| data/times.csv | Final elapsed seconds transcribed from the reference logs. Seeds 42–44 used CPU and seed 45 used CUDA. |
 | data/tasks.csv and data/bench_cuda42.json | Partial width-2,000 BP run and four timings per CUDA benchmark mode. |
 
 ### Optional training from scratch
@@ -83,7 +83,7 @@ python experiment.py --device cuda --job 2
 python bench_cuda42.py
 ```
 
-Job 2 selects BP with seed 42. The limit reproduces the recorded horizon. Timings vary with concurrent load. The spectral CPU projections use median task duration over tasks 11â€“30. The large GPU estimate uses tasks 21â€“37. Neither is an end-to-end measurement of 30 seeds.
+Job 2 selects BP with seed 42. The limit reproduces the recorded horizon. Timings vary with concurrent load. The spectral CPU projections use median task duration over tasks 11–30. The large GPU estimate uses tasks 21–37. Neither is an end-to-end measurement of 30 seeds.
 
 ### Attribution
 
