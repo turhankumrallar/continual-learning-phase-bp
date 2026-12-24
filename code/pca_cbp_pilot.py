@@ -1,4 +1,4 @@
-"""Permuted MNIST PCA-CBP pilot. Run beside the office cmp100 folders."""
+"""Permuted MNIST PCA-CBP pilot. Read the matching CBP baseline from runs/<seed>."""
 import os, sys, time, json, random, csv, pickletools, ctypes
 from pathlib import Path
 base = Path(__file__).resolve().parent
@@ -13,10 +13,11 @@ if not smoke:
 root = base
 os.chdir(root)
 sys.path.insert(0, str(root))
-import test1 as t
+os.environ["OMP_NUM_THREADS"] = "1"
+import numpy as np
+import torch
 import lop.permuted_mnist.online_expr as oe
 from lop.algos.gnt import GnT
-torch, np = t.torch, t.np
 torch.set_num_threads(threads)
 random.seed(seed)
 np.random.seed(seed)
@@ -29,7 +30,6 @@ params.update(num_tasks=2 if smoke else 10, num_features=100, mini_batch_size=1,
               data_file=str(out/('smoke.pkl' if smoke else 'pilot.pkl')))
 print(time.ctime(), params, flush=True)
 # Compare the unmodified warm-up predictions with the previous seed 42 run.
-suffix = {42:'231033',43:'seed43',44:'seed44',45:'seed45-gpu'}[seed]
 with (base/'runs'/str(seed)/'cbp.pkl').open('rb') as f:
     assert b'accuracies' in f.read(100)
     f.seek(0)

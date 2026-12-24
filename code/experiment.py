@@ -1,5 +1,5 @@
 """Online permuted MNIST, one FFT per neuron's incoming weight vector."""
-import sys,os,time,json,math,random
+import sys,os,time,random
 from pathlib import Path
 os.environ['OMP_NUM_THREADS']='1'
 os.environ['OPENBLAS_NUM_THREADS']='1'
@@ -63,7 +63,7 @@ def build(mode,seed,device):
 
     return model
 
-import gzip,csv,statistics,argparse
+import gzip,csv,argparse
 def dataset():
     def read(name,n):
         raw=gzip.decompress((here/'data'/name).read_bytes())

@@ -1,5 +1,5 @@
 """Online permuted MNIST, one FFT per neuron's incoming weight vector."""
-import sys,os,time,json,math,random
+import sys,os,time,math,random
 from pathlib import Path
 os.environ['OMP_NUM_THREADS']='1'
 os.environ['OPENBLAS_NUM_THREADS']='1'
@@ -103,7 +103,6 @@ def train(mode,seed):
     pixels=np.arange(784)
     model=build(mode,seed)
     start=time.monotonic()
-    records=[]
     for task in range(1,101):
         pixels=pixels[rng.permutation(784)]
         data_order=data_order[rng.permutation(60000)]
@@ -121,11 +120,6 @@ def train(mode,seed):
             elapsed=time.monotonic()-start
             print(f'{task},{k+1000},{total},{acc:.6f},{elapsed:.1f}',file=log)
             if k==0 or (k+1000)%10000==0: print(task,k+1000,acc,elapsed,flush=True)
-            records.append([task,k+1000,round(acc,5)])
-            temp=folder/(mode+'.tmp')
-            temp.write_text('window.data['+json.dumps(mode)+']='+json.dumps(records)+';')
-            temp.replace(folder/(mode+'.js'))
-        np.save(folder/f'{mode}-{task}.npy',hits)
     print('Done',flush=True)
 if __name__=='__main__':
     if sys.argv[1]=='test': check()
